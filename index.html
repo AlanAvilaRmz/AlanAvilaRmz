@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alan Eduardo Avila Ramirez - Ginza — Preview</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #1f2937;
+      --radius-lg: 16px;
+      --radius-sm: 10px;
+      --font: system-ui, -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Text",
+              Helvetica, Arial, sans-serif;
+    }
+    *,
+    *::before,
+    *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+    }
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 32px 48px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: color-mix(in srgb, var(--bg) 92%, white 8%);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-inline: 32px;
+      padding-block: 18px;
+    }
+    .logo { font-weight: 700; font-size: 22px; letter-spacing: 0.01em; }
+    nav a {
+      margin-left: 24px;
+      text-decoration: none;
+      font-size: 15px;
+      color: var(--muted);
+    }
+    nav a:hover { color: var(--accent); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(260px, 1fr);
+      gap: 40px;
+      align-items: center;
+      margin-top: 24px;
+    }
+    .hero-title {
+      font-size: 52px;
+      line-height: 1.05;
+      font-weight: 800;
+      margin: 0 0 24px;
+    }
+    .hero-sub {
+      font-size: 20px;
+      line-height: 1.6;
+      max-width: 520px;
+      color: var(--muted);
+      margin: 0;
+    }
+    .hero-portrait-wrap { display: flex; justify-content: center; }
+    .hero-portrait {
+      width: 260px;
+      height: 260px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: #f3f4f6;
+      object-fit: cover;
+    }
+
+    .card-grid {
+      margin-top: 56px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 24px 24px 26px;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .card-icon { font-size: 22px; margin-bottom: 10px; }
+    .card-title { font-size: 18px; font-weight: 600; margin-bottom: 6px; }
+    .card-desc { font-size: 15px; color: var(--muted); line-height: 1.5; }
+
+    .section {
+      margin-top: 56px;
+      scroll-margin-top: 88px;
+    }
+    .section-title {
+      font-size: 40px;
+      font-weight: 800;
+      margin: 0 0 16px;
+    }
+    .section-sub {
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin: 0 0 32px;
+    }
+    .section-block {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 24px 24px 26px;
+      margin-bottom: 20px;
+    }
+    .section-block h3 { margin: 0 0 8px; font-size: 18px; }
+
+    .pub-figure {
+      width: 100%;
+      height: auto;
+      max-height: 420px;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      display: block;
+      margin-top: 12px;
+      padding: 8px;
+    }
+    .pub-caption{
+      font-size:12px;
+      color: var(--muted);
+      margin-top:6px;
+    }
+    .map-frame{
+      width:100%;
+      height:300px;
+      border:1px solid var(--border);
+      border-radius:12px;
+      overflow:hidden;
+      margin-top:12px;
+    }
+
+    .pub-row {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .pub-body { }
+
+    @media (max-width: 860px) {
+      .pub-row { grid-template-columns: 1fr; }
+    }
+
+    .pill-row { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      text-decoration: none;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 13px;
+      line-height: 1;
+    }
+    .pill:hover { filter: brightness(0.98); }
+    .pill span { color: var(--muted); font-weight: 600; }
+
+    .art-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .art-embed-wrap {
+      display: flex;
+      justify-content: center;
+    }
+    /* Force Instagram embeds to fill their column */
+    .art-embed-wrap .instagram-media {
+      min-width: 0 !important;
+      max-width: 100% !important;
+      width: 100% !important;
+    }
+    @media (max-width: 860px) {
+      .art-grid { grid-template-columns: 1fr; }
+    }
+    @media (min-width: 861px) and (max-width: 1100px) {
+      .art-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .vlog-entry {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+      align-items: center;
+    }
+    .vlog-image {
+      width: 180px;
+      height: 120px;
+      border-radius: 14px;
+      object-fit: cover;
+      background: #e5e7eb;
+      border: 1px solid var(--border);
+    }
+    .vlog-text h3 { margin: 0 0 6px; }
+    .vlog-text p { margin: 0 0 10px; color: var(--muted); line-height: 1.5; }
+    .vlog-link { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 14px; }
+    .vlog-link:hover { text-decoration: underline; }
+
+    footer { padding: 32px; font-size: 12px; color: var(--muted); }
+    .footer-links { margin-bottom: 12px; }
+    .footer-links a {
+      text-decoration: none;
+      color: var(--muted);
+      margin-right: 18px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+    }
+    .footer-links a:hover { color: var(--accent); }
+
+    @media (max-width: 860px) {
+      header { flex-direction: column; gap: 12px; align-items: flex-start; }
+      nav a { margin-left: 0; margin-right: 18px; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-portrait-wrap { justify-content: flex-start; }
+      .hero-portrait { width: 220px; height: 220px; }
+      .page { padding-inline: 20px; }
+      .vlog-entry { grid-template-columns: 1fr; }
+      .vlog-image { width: 100%; height: 160px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Alan Eduardo Avila Ramirez - Ginza</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#research">Research</a>
+      <a href="#international">International</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#art">Art</a>
+
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="page" id="home">
+    <section class="hero">
+      <div>
+        <h1 class="hero-title">Science, Art and Technology.</h1>
+        <p class="hero-sub">
+          Exploring human creativity and ecosystems to create tools and ideas that develop the next generation of bioelectronic devices.
+        </p>
+      </div>
+      <div class="hero-portrait-wrap">
+        <img src="portrait.png" class="hero-portrait" alt="Portrait" />
+      </div>
+    </section>
+
+    <section class="card-grid" aria-label="Quick links">
+      <a class="card" href="#research">
+        <div class="card-icon">⚗️</div>
+        <div class="card-title">Research</div>
+        <div class="card-desc">Organic electronics, ionic transport, device fabrication.</div>
+      </a>
+      <a class="card" href="#international">
+        <div class="card-icon">🌍</div>
+        <div class="card-title">International</div>
+        <div class="card-desc">Mexico, USA, Saudi Arabia, Sweden, Switzerland.</div>
+      </a>
+      <a class="card" href="#achievements">
+        <div class="card-icon">🏆</div>
+        <div class="card-title">Achievements</div>
+        <div class="card-desc">Leader of Tomorrow, UN GSP, iGEM Silver, Biomod Bronze.</div>
+      </a>
+      <a class="card" href="#art">
+        <div class="card-icon">🎨</div>
+        <div class="card-title">Art</div>
+        <div class="card-desc">Painting & material-focused visual work.</div>
+      </a>
+    </section>
+
+    <section class="section" id="research">
+      <h2 class="section-title">Research</h2>
+      <p class="section-sub">Selected peer-reviewed contributions in organic bioelectronics and sustainable device fabrication.</p>
+
+      <div class="section-block">
+        <h3>Current Research &amp; PhD — ICONIC (2024–2028)</h3>
+        <p>I'm currently doing my PhD at the University of Bern as part of the EIC-funded ICONIC project (Grant No. 101129638). My research sits at the intersection of spectroelectrochemistry and organic bioelectronics — I use operando techniques to watch how ions and electrons move through mixed conductors in real time, during actual device operation.</p>
+        <p>The core question is deceptively simple: why do ions and electrons behave the way they do inside organic semiconductors, and how does that drive what we see in OECTs? Getting rigorous answers takes a mix of electrochemistry, materials physics, and a lot of patience at the spectroelectrochemical setup.</p>
+        <div class="pill-row">
+          <a class="pill" href="https://cordis.europa.eu/project/id/101129638" target="_blank" rel="noreferrer">🔗 <span>ICONIC</span> Project</a>
+          <a class="pill" href="https://iconic.mines-stetienne.fr/2026/06/18/consortium-meeting-in-university-of-bern-2026-switzerland/" target="_blank" rel="noreferrer">📸 <span>Consortium</span> Meeting Bern 2026</a>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;">
+          <img src="https://iconic.mines-stetienne.fr/wp-content/uploads/2026/06/WhatsApp-Image-2026-06-16-at-11.37.30-1024x768.jpeg"
+            alt="ICONIC Consortium Meeting — University of Bern 2026"
+            style="width:100%;border-radius:12px;object-fit:cover;" />
+          <img src="https://iconic.mines-stetienne.fr/wp-content/uploads/2026/06/IMG_6770-1024x768.jpeg"
+            alt="ICONIC Consortium Meeting — University of Bern 2026"
+            style="width:100%;border-radius:12px;object-fit:cover;" />
+        </div>
+
+      </div>
+
+      <div class="section-block">
+        <h3>PEDOT:PSS — A Key Material for Bioelectronics</h3>
+        <p><strong>Journal:</strong> Advanced Science (2025) — Perspective Article</p>
+        <p>This perspective positions PEDOT:PSS as a cornerstone material for bioelectronic interfaces. It connects historical development, mixed ionic–electronic transport, and structure–property relationships that govern conductivity, volumetric capacitance, and electrochemical stability.</p>
+        <p>It also highlights how formulation and microstructure engineering enable thin films, micropatterned interfaces, and 3D hydrogel architectures toward clinically relevant, next-generation implantable bioelectronics.</p>
+        <div class="pill-row">
+          <a class="pill" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/advs.202513480" target="_blank" rel="noreferrer">🔗 <span>Journal</span> Read</a>
+        </div>
+        <img class="pub-figure" src="advs72993-gra-0001-m.jpg" alt="TOC — PEDOT:PSS" onerror="this.style.display='none'" />
+        <div class="pub-caption">Table of Contents Graphic</div>
+      </div>
+
+      <div class="section-block">
+        <h3>Microfabricated OECTs Enabled by Printing and Laser Ablation</h3>
+        <p><strong>Journal:</strong> ACS Applied Materials & Interfaces (2025)</p>
+        <p>This paper presents an additive–subtractive microfabrication route for sustainable, carbon-based OECTs. Large-area electrodes are fabricated via extrusion printing on biodegradable substrates and then patterned by femtosecond laser ablation to reach micrometer-scale features (down to ~1 µm channel lengths).</p>
+        <p>The approach supports multiple OECT layouts (horizontal, vertical, planar-gated) and complementary electrochemical inverters, enabling flexible, freestanding devices and a circular manufacturing pathway aimed at reducing electronic waste.</p>
+        <div class="pill-row">
+          <a class="pill" href="https://pubs.acs.org/doi/10.1021/acsami.5c16767" target="_blank" rel="noreferrer">🔗 <span>Journal</span> Read</a>
+        </div>
+        <img class="pub-figure" src="am5c16767_0006.webp" alt="TOC — Printed OECTs" onerror="this.style.display='none'" />
+        <div class="pub-caption">Table of Contents Graphic</div>
+      </div>
+
+      <div class="section-block">
+        <h3>Inkjet-Printable Semiconducting Inks for Enhancement-Mode OECTs</h3>
+        <p><strong>Journal:</strong> Advanced Electronic Materials (2025)</p>
+        <p>This work develops fully inkjet-printable semiconducting inks—based on commercially available PEDOT:PSS and BBL—to fabricate enhancement-mode organic electrochemical transistors. A molecularly de-doped PEDOT:PSS formulation enables single-step printing of low-conductivity channels that switch on under gate bias.</p>
+        <p>It demonstrates printed complementary electrochemical inverters (p-type + n-type channels), compatibility with multiple substrates (glass, polyimide, paper), and electrochemical sensing of physiologically relevant analytes (e.g., ascorbic acid), supporting scalable, mask-free bioelectronic manufacturing.</p>
+        <div class="pill-row">
+          <a class="pill" href="https://advanced.onlinelibrary.wiley.com/doi/10.1002/aelm.202500123" target="_blank" rel="noreferrer">🔗 <span>Journal</span> Read</a>
+        </div>
+        <img class="pub-figure" src="aelm70122-gra-0001-m.png" alt="TOC — Inkjet Inks" onerror="this.style.display='none'" />
+        <div class="pub-caption">Table of Contents Graphic</div>
+      </div>
+
+      <div class="section-block">
+        <h3>Ecologically Friendly Biofunctional Ink for Reconstruction of Rigid Living Systems Under Wet Conditions</h3>
+        <p><strong>Journal:</strong> International Journal of Bioprinting (2021)</p>
+        <p>This article introduces an eco-friendly, dual-crosslinkable bioink (ionic + photo) composed of GelMA, alginate, PEGDA, and gelatin, reinforced with calcium carbonate and hydroxyapatite to mimic rigid living systems.</p>
+        <p>The formulation enables extrusion-based 2D/3D manufacturing under wet conditions, shows strong shape fidelity, and demonstrates biocompatibility with mesenchymal stem cells—supporting applications that extend tissue engineering concepts to environmental restoration (e.g., coral reef scaffolds).</p>
+        <div class="pill-row">
+          <a class="pill" href="https://doi.org/10.18063/ijb.v7i4.398" target="_blank" rel="noreferrer">🔗 <span>Journal</span> Read</a>
+        </div>
+        <img class="pub-figure" src="475357e5-197f-4591-b56d-99adbdfa820b.png" alt="TOC — Bioink" onerror="this.style.display='none'" />
+        <div class="pub-caption">Table of Contents Graphic</div>
+      </div>
+
+      <div class="section-block">
+        <h3>Biofunctional Crosslinkable Compositions</h3>
+        <p><strong>Patent:</strong> US20230407117A1</p>
+        <div class="pill-row">
+          <a class="pill" href="https://patents.google.com/patent/US20230407117A1/en" target="_blank" rel="noreferrer">🔗 <span>Patent</span> View</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="international">
+      <h2 class="section-title">International Journey</h2>
+      <p class="section-sub">Five countries, five research cultures — each one a different lens on science, creativity, and the world.</p>
+
+      <div class="section-block">
+        <h3>🇲🇽 Mexico — Tecnológico de Monterrey</h3>
+        <p><strong>What I did:</strong> Completed a Bachelor's in Nanotechnology Engineering and Chemistry Science — with a focus on Biomedical Engineering and Biotechnology — on a merit scholarship at Tecnológico de Monterrey. Developed an eco-friendly, dual-crosslinkable bioink for 3D bioprinting of coral reef-inspired scaffolds — work that became a peer-reviewed publication and a US patent. Competed internationally in iGEM (Silver Medal) and Biomod (Bronze Medal), representing Mexico in synthetic biology and biomolecular design.</p>
+        <p>Working on bioinks and competing in iGEM and Biomod taught me early that you can do real science with a small team and a clear question. The patent and publication came out of a project that started as a student competition entry.</p>
+        <div style="max-width:100%;margin-top:20px;">
+        <blockquote class="instagram-media" style="margin-top:0;width:100%;max-width:100%;"
+          data-instgrm-captioned
+          data-instgrm-permalink="https://www.instagram.com/p/ClJO_iTtRz7/?utm_source=ig_embed"
+          data-instgrm-version="14">
+        </blockquote>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3>🇺🇸 USA — Harvard &amp; MIT, Boston / Cambridge</h3>
+        <p>I spent time at Harvard and MIT through programs supported by GDX Holdings and Interfactura — both part of the Mexican private initiative — deep in the Boston/Cambridge ecosystem. It was less about formal coursework and more about seeing how science and entrepreneurship actually overlap — sitting in rooms with founders, researchers, and investors who were all trying to solve the same problems from different angles.</p>
+        <p>The openness of that environment stuck with me. Ideas moved fast, and nobody seemed territorial about them.</p>
+        <div style="max-width:100%;margin-top:20px;">
+        <blockquote class="instagram-media" style="margin-top:0;width:100%;max-width:100%;"
+          data-instgrm-captioned
+          data-instgrm-permalink="https://www.instagram.com/p/CDeNYrgjQRk/?utm_source=ig_embed"
+          data-instgrm-version="14">
+        </blockquote>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3>🇸🇦 Saudi Arabia — KAUST, Thuwal</h3>
+        <p>KAUST gave me a full-ride scholarship and employment, and two and a half years in Thuwal — which ended up being some of the most formative time of my life. I completed my Master's in Bioengineering there, focusing on Bioelectronics, while working on bioprinting and soft materials. Outside the lab, I got completely absorbed in the place: dance, the Red Sea, road trips to Egypt, and the kind of international community that only exists when the whole point is to bring the world's best researchers together.</p>
+        <p>The scale of ambition there is different. It reshaped how I think about what science can do.</p>
+        <div style="max-width:100%;margin-top:20px;">
+        <blockquote class="instagram-media" style="margin-top:0;width:100%;max-width:100%;"
+          data-instgrm-captioned
+          data-instgrm-permalink="https://www.instagram.com/p/CsdfqxPtycs/?utm_source=ig_embed"
+          data-instgrm-version="14">
+        </blockquote>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3>🇸🇪 Sweden — KTH Royal Institute of Technology, Stockholm</h3>
+        <p>I was a sponsored researcher at KTH through the Digital Futures initiative, working on how computational approaches could speed up the design and characterization of organic bioelectronic devices. Stockholm is a small city for such a dense research culture — you end up talking to people in engineering, materials science, and data science all in the same week.</p>
+        <p>The Scandinavian way of doing research — unhurried, collaborative, no egos — was genuinely refreshing after more intense environments.</p>
+        <div style="max-width:100%;margin-top:20px;">
+        <blockquote class="instagram-media" style="margin-top:0;width:100%;max-width:100%;"
+          data-instgrm-captioned
+          data-instgrm-permalink="https://www.instagram.com/p/C_jKo_RNPe7/?utm_source=ig_embed"
+          data-instgrm-version="14">
+        </blockquote>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3>🇨🇭 Switzerland — University of Bern (ICONIC, EIC)</h3>
+        <p>I'm based in Bern doing my PhD as part of the EIC-funded ICONIC project. What pulls me in is the fundamental physics of it: how ions and electrons actually move through mixed conductors, and what that means for how organic bioelectronic devices work. I use operando spectroelectrochemistry to catch that in real time — while a device is running. In 2025 I published three papers: a perspective on PEDOT:PSS in <em>Advanced Science</em>, printed OECTs in <em>ACS Applied Materials &amp; Interfaces</em>, and inkjet-printable semiconducting inks in <em>Advanced Electronic Materials</em>.</p>
+        <p>Bern is a good place to think slowly and carefully — which is exactly what this kind of research needs.</p>
+        <div class="pill-row">
+          <a class="pill" href="https://cordis.europa.eu/project/id/101129638" target="_blank" rel="noreferrer">🔗 <span>ICONIC</span> Project</a>
+        </div>
+        <div style="max-width:100%;margin-top:20px;">
+        <blockquote class="instagram-media" style="margin-top:0;width:100%;max-width:100%;"
+          data-instgrm-captioned
+          data-instgrm-permalink="https://www.instagram.com/p/DLFNFSEsPeL/?utm_source=ig_embed"
+          data-instgrm-version="14">
+        </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="achievements">
+      <h2 class="section-title">Achievements</h2>
+      <p class="section-sub">Selected awards and recognitions from international programs and competitions.</p>
+
+      <div class="section-block">
+        <h3>🏅 Leader of Tomorrow — GAPSummit, University of Cambridge</h3>
+        <p>Selected as a <strong>Leader of Tomorrow</strong> at the Global Biorevolution Summit (GAPSummit) held at the University of Cambridge, UK. This distinction recognizes emerging scientific leaders with demonstrated impact in life sciences, innovation, and society — bringing together the next generation of biotech founders, researchers, and policy thinkers from around the world.</p>
+        <blockquote class="instagram-media" style="margin-top:16px;"
+          data-instgrm-captioned
+          data-instgrm-permalink="https://www.instagram.com/p/DOvxZknDMXI/?utm_source=ig_embed"
+          data-instgrm-version="14">
+        </blockquote>
+      </div>
+
+      <div class="section-block">
+        <h3>🌐 Graduate Study Programme (GSP) — United Nations, Geneva</h3>
+        <p>Selected for the <strong>Graduate Study Programme (GSP)</strong> at the United Nations Palais des Nations in Geneva — one of the most selective academic programs for young scientists and policymakers. Engaged at the interface of Science, Technology, and Governance, collaborating with delegates and participants from across the globe on frameworks for sustainable development.</p>
+        <blockquote class="instagram-media" style="margin-top:16px;"
+          data-instgrm-captioned
+          data-instgrm-permalink="https://www.instagram.com/p/DarTAoejCXg/?utm_source=ig_embed"
+          data-instgrm-version="14">
+        </blockquote>
+      </div>
+
+      <div class="section-block">
+        <h3>🥈 iGEM Silver Medal</h3>
+        <p>Awarded a Silver Medal at the International Genetically Engineered Machine (iGEM) competition, recognizing excellence in synthetic biology, project design, and interdisciplinary collaboration.</p>
+        <div class="pill-row">
+          <a class="pill" href="https://igem.org" target="_blank" rel="noreferrer">🔗 <span>iGEM</span> Website</a>
+          <a class="pill" href="https://2018.igem.org/Team:Tec-Monterrey" target="_blank" rel="noreferrer">🧬 <span>Team</span> Tec-Monterrey</a>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3>🥉 Biomod Bronze Medal</h3>
+        <p>Awarded a Bronze Medal at BIOMOD, the Harvard Wyss Institute's international biomolecular design competition, for contributions to molecular engineering and team-based scientific communication.</p>
+        <div class="pill-row">
+          <a class="pill" href="http://biomod.net" target="_blank" rel="noreferrer">🔗 <span>Biomod</span> Website</a>
+          <a class="pill" href="https://biomod-tecmonterrey.github.io/BIOMOD2019/index.html" target="_blank" rel="noreferrer">🧬 <span>Team</span> Tec-Monterrey</a>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3>📚 Scholarships &amp; Funding</h3>
+        <ul style="margin-top:10px;padding-left:20px;line-height:1.9;">
+          <li><strong>Tecnológico de Monterrey</strong> — Bachelor's Merit Scholarship (Mexico)</li>
+          <li><strong>Harvard–MIT</strong> — Financial Support by GDX Holdings &amp; Interfactura, Mexican Private Initiative (USA)</li>
+          <li><strong>KAUST</strong> — Full-Ride Scholarship &amp; Employment (Saudi Arabia)</li>
+          <li><strong>Digital Futures at KTH</strong> — Research Sponsorship (Sweden)</li>
+          <li><strong>ICONIC / EIC</strong> — Funded by the European Innovation Council, Grant No. 101129638 (Switzerland)</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="art">
+      <h2 class="section-title">Art</h2>
+      <p class="section-sub">Acrylic painting and digital art — latest works on Instagram — <a href="https://www.instagram.com/ginzaeart/" target="_blank" rel="noreferrer" style="color:var(--accent);font-weight:600;">@ginzaeart</a></p>
+      <div class="art-grid">
+
+        <div class="art-embed-wrap">
+          <blockquote class="instagram-media"
+            data-instgrm-captioned
+            data-instgrm-permalink="https://www.instagram.com/p/DXkadKOCEii/?utm_source=ig_embed"
+            data-instgrm-version="14">
+          </blockquote>
+        </div>
+
+        <div class="art-embed-wrap">
+          <blockquote class="instagram-media"
+            data-instgrm-captioned
+            data-instgrm-permalink="https://www.instagram.com/p/DRalDauCOqN/?utm_source=ig_embed"
+            data-instgrm-version="14">
+          </blockquote>
+        </div>
+
+        <div class="art-embed-wrap">
+          <blockquote class="instagram-media"
+            data-instgrm-captioned
+            data-instgrm-permalink="https://www.instagram.com/p/DRITBmdiB-M/?utm_source=ig_embed"
+            data-instgrm-version="14">
+          </blockquote>
+        </div>
+
+        <div class="art-embed-wrap">
+          <blockquote class="instagram-media"
+            data-instgrm-captioned
+            data-instgrm-permalink="https://www.instagram.com/p/DM8aqvmo_t6/?utm_source=ig_embed"
+            data-instgrm-version="14">
+          </blockquote>
+        </div>
+
+        <div class="art-embed-wrap">
+          <blockquote class="instagram-media"
+            data-instgrm-captioned
+            data-instgrm-permalink="https://www.instagram.com/p/DLiRXi0o7vF/?utm_source=ig_embed"
+            data-instgrm-version="14">
+          </blockquote>
+        </div>
+
+        <div class="art-embed-wrap">
+          <blockquote class="instagram-media"
+            data-instgrm-captioned
+            data-instgrm-permalink="https://www.instagram.com/p/DLVSJLIodO2/?utm_source=ig_embed"
+            data-instgrm-version="14">
+          </blockquote>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <h2 class="section-title">Contact</h2>
+      <p class="section-sub">Get in touch and download my CV.</p>
+
+      <div class="section-block">
+        <h3>Bio</h3>
+        <p>Researcher in bioelectronics and soft materials with international experience across academia and innovation ecosystems.</p>
+      </div>
+
+      <div class="section-block">
+        <h3>Based in Bern, Switzerland</h3>
+        <p>Active within the Bern innovation ecosystem, engaging with research labs, startups, and community initiatives.</p>
+        <div class="map-frame">
+          <iframe
+            src="https://www.google.com/maps?q=Bern%2C%20Switzerland&output=embed"
+            width="100%"
+            height="100%"
+            style="border:0;"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Map of Bern, Switzerland">
+          </iframe>
+        </div>
+        <div class="pub-caption">Bern, Switzerland</div>
+      </div>
+
+      <div class="section-block">
+        <h3>Curriculum Vitae</h3>
+        <p>Download my full academic CV.</p>
+        <div class="pill-row">
+          <a class="pill" href="files/Alan_Eduardo_Avila_Ramirez_CV.pdf" target="_blank" rel="noreferrer">📄 <span>Download</span> CV</a>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <h3>Talks & Outreach</h3>
+        <p>Public talks on bioelectronics, synthetic biology, and science communication — for academic, entrepreneurial, and international audiences.</p>
+        <blockquote class="instagram-media" style="margin-top:16px;"
+          data-instgrm-captioned
+          data-instgrm-permalink="https://www.instagram.com/p/ClJO_iTtRz7/?utm_source=ig_embed"
+          data-instgrm-version="14">
+        </blockquote>
+      </div>
+
+      <div class="section-block">
+        <h3>Email</h3>
+        <form action="mailto:alan.avila.network@gmail.com" method="POST" enctype="text/plain">
+          <div style="display:grid; gap:10px; max-width:560px;">
+            <input type="text" name="subject" placeholder="Subject" required style="padding:10px;border:1px solid var(--border);border-radius:10px;font-family:var(--font);" />
+            <textarea name="body" rows="6" placeholder="Your message" required style="padding:10px;border:1px solid var(--border);border-radius:10px;font-family:var(--font);"></textarea>
+            <button type="submit" class="pill">✉️ <span>Send</span> Email</button>
+          </div>
+        </form>
+        <div class="pub-caption">Opens your email client to send a message.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="mailto:alan.avila.network@gmail.com">EMAIL</a>
+      <a href="https://www.instagram.com/alanavilarmz/" target="_blank" rel="noreferrer">INSTAGRAM</a>
+      <a href="https://x.com/alanavilarmz" target="_blank" rel="noreferrer">X</a>
+      <a href="#" target="_blank" rel="noreferrer">GITHUB</a>
+      <a href="https://www.linkedin.com/in/alanavilarmz/" target="_blank" rel="noreferrer">LINKEDIN</a>
+      <a href="https://scholar.google.com/citations?user=PLACEHOLDER" target="_blank" rel="noreferrer">GOOGLE SCHOLAR</a>
+    </div>
+    <div>© 2026 Alan Eduardo Avila Ramirez - Ginza.</div>
+  </footer>
+  <script async src="https://www.instagram.com/embed.js"></script>
+</body>
+</html>
